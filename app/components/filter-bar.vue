@@ -126,6 +126,13 @@ onBeforeUnmount(() => {
 <style lang="scss">
 .filter-bar {
   margin: 0 0 var(--space-4);
+  /* Its own compositing layer. Without it, Android's WebView draws the card
+     UNDER ion-content's background once the searchbar has been focused and
+     blurred: the card, its shadow and the outline ring all vanish and only the
+     icon and placeholder float on the page (found on the Android 16 emulator,
+     GPU rendering, 2026-11-02). `isolation: isolate` doesn't fix it; a layer
+     does. iOS never showed it. */
+  transform: translateZ(0);
 }
 .filter-bar .filter-label {
   font-size: var(--text-sm);

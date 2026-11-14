@@ -1,5 +1,5 @@
 <template>
-  <ion-button size="small" fill="clear" :title="title" :class="css" @click="onShare">
+  <ion-button size="small" fill="clear" :title="title" :aria-label="title || 'Share'" :class="css" @click="onShare">
     <ion-icon :icon="shareSocialOutline"></ion-icon>
   </ion-button>
 </template>

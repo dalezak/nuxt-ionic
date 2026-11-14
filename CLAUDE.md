@@ -139,7 +139,7 @@ app/
   components/          # Reusable Vue components
   composables/         # useAppRoute, useAppScreen, useAppTabs, useIonPage, useLoading, useSearchPagination
   middleware/auth.js   # Route guard using ROUTES constants
-  pages/               # File-based routing (tabs/, reset, logout). tabs/your-data.vue = export + delete account (copy from app.config.yourData; calls the app's export-user-data / delete-user-account wrappers around nuxt-supabase's _shared/account-data.ts)
+  pages/               # File-based routing (tabs/, reset, logout). tabs/your-data.vue = export + delete account (copy from app.config.yourData; calls the app's export-user-data / delete-user-account wrappers around nuxt-supabase's _shared/account-data.ts; other layers add notices to its Delete card via useYourData().registerDeleteNotice(component) from a plugin — nuxt-plans' "deleting doesn't cancel your subscription"). tabs/privacy.vue + tabs/terms.vue = public Privacy Policy / Terms of Use (useLegal() builds the text from app.config.legal facts; every layer declares the outside services it sends data to under legal.processors.<key> in its own app.config, so each app's policy lists exactly its layers' services; <legal-links> / showLegal() open them in a modal)
   plugins/             # masonry.js, ion-router.js
   stores/              # Pinia stores
   utils/               # Auto-imported utility functions (kebab-case → camelCase)

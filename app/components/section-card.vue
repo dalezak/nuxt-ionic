@@ -164,9 +164,8 @@
               :color="c.color"
               :disabled="c.cta.disabled || c.cta.loading || undefined"
               @click.stop="run(c.cta, c.kind)">
-              <ion-spinner v-if="c.cta.loading" slot="start" name="dots" />
-              <ion-icon v-else-if="c.cta.icon" :icon="c.cta.icon" slot="start" />
-              {{ c.cta.label }}
+              <ion-icon v-if="c.cta.icon" :icon="c.cta.icon" slot="start" />
+              {{ busyLabel(c.cta.label, c.cta.loading) }}
             </ion-button>
           </ion-col>
         </ion-row>
@@ -184,9 +183,8 @@
           :color="a.color || 'medium'"
           :disabled="a.disabled || a.loading || undefined"
           @click.stop="run(a, 'action', a.key ?? i)">
-          <ion-spinner v-if="a.loading" slot="start" name="dots" />
-          <ion-icon v-else-if="a.icon" :icon="a.icon" slot="start" />
-          {{ a.label }}
+          <ion-icon v-if="a.icon" :icon="a.icon" slot="start" />
+          {{ busyLabel(a.label, a.loading) }}
         </ion-button>
       </div>
     </div>
@@ -264,7 +262,7 @@ const props = defineProps({
   // solid, secondary outline (override via `fill`). Each is a self-describing
   // action object:
   //   { label, icon?, fill?, color?, disabled?, loading?, onClick? }
-  // `loading: true` swaps the icon for a spinner and disables the button (for
+  // `loading: true` disables the button and appends "…" to its label (for
   // in-flight saves). Tap runs the object's `onClick` if present, else emits
   // `primary` / `secondary`. For richer footers (links, chip rows, custom
   // layout), use the #footer slot — it still works and renders above these.

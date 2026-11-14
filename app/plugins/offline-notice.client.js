@@ -33,7 +33,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         try { await had?.dismiss(); } catch { /* already gone */ }
         if (announced) {
           announced = false;
-          showToast('Back online', 'cloudDoneOutline', 'success');
+          showToast('Back online', 'cloudDoneOutline');
         }
         return;
       }

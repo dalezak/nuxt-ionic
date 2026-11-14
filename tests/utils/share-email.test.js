@@ -1,8 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
-// consoleLog is a global auto-import from the Supabase layer; stub it for tests
-vi.stubGlobal('consoleLog', vi.fn());
-
 import shareEmail from '../../app/utils/share-email.js';
 
 describe('shareEmail', () => {
@@ -10,6 +7,8 @@ describe('shareEmail', () => {
 
   beforeEach(() => {
     windowOpen = vi.fn();
+    // Re-stubbed per test: afterEach's unstubAllGlobals clears it.
+    vi.stubGlobal('consoleLog', vi.fn());
     vi.stubGlobal('window', { open: windowOpen });
   });
 

@@ -39,13 +39,16 @@ import { toastController } from "@ionic/vue";
  * @param {string} message - The text to display.
  * @param {string|null} iconName - Optional Ionicons icon — its camelCase name ("trophy", "bulbOutline"), resolved via `getIcon()`, or the imported icon value itself.
  * @param {string|null} color - Optional Ionic color name (e.g. 'danger', 'warning', 'success').
+ *   Reserved for problems (2026-11-05): showToastError is red, showToastWarning
+ *   and the offline notice amber. Everything else — confirmations included —
+ *   is the default dark toast, so a colour always means something went wrong.
  * @param {boolean} [stack=true] - Parallel display up to MAX_STACK; false queues it sequentially.
  * @returns {Promise<HTMLIonToastElement|null>}
  * @example
  * showToast('Saved successfully');
  * showToast('Badge earned!', 'trophy');
  * showToast('Heads up', null, 'warning');
- * showToast('Earned: First reflection', 'ribbon', 'tertiary', true);
+ * showToast('Earned: First reflection', 'ribbon', null, true);
  */
 
 // Tunables — keep at module scope so all callers share the same stack.

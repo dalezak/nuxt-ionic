@@ -1,21 +1,18 @@
-import { describe, it, expect, vi } from 'vitest';
-
-vi.mock('ionicons/icons', () => ({
-  home: 'home-svg',
-  person: 'person-svg',
-  star: 'star-svg',
-}));
+import { describe, it, expect } from 'vitest';
+// The real module, not a vi.mock: a mocked module throws on any export it
+// doesn't define, so "unknown name → undefined" can't be tested against one.
+import { home, person, star } from 'ionicons/icons';
 
 import getIcon from '../../app/utils/get-icon.js';
 
 describe('getIcon', () => {
   it('returns the icon value for a known name', () => {
-    expect(getIcon('home')).toBe('home-svg');
+    expect(getIcon('home')).toBe(home);
   });
 
   it('returns the correct icon for different names', () => {
-    expect(getIcon('person')).toBe('person-svg');
-    expect(getIcon('star')).toBe('star-svg');
+    expect(getIcon('person')).toBe(person);
+    expect(getIcon('star')).toBe(star);
   });
 
   it('returns empty string when name is null', () => {

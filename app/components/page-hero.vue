@@ -57,6 +57,16 @@ defineProps({
   padding-bottom: var(--space-5);
 }
 
+/* On a page that already has `ion-padding` (the app's usual gutter), the
+   hero's own `ion-padding` doubled it: a call to action indented past the
+   cards below it, and the hero pushed 16px lower. Here the page supplies the
+   sides, and the top is trimmed by the page's padding so the hero sits where
+   it does on an unpadded page. Pages without page padding are unchanged. */
+ion-content.ion-padding .page-hero {
+  padding-inline: 0;
+  padding-top: calc(var(--space-8) - var(--ion-padding, 16px));
+}
+
 .page-hero-icon {
   font-size: 4rem;
   margin-bottom: var(--space-4);

@@ -185,3 +185,18 @@ ion-input .label-text-wrapper {
   backface-visibility: hidden;
   will-change: transform;
 }
+
+/*
+ * Sentence-case buttons on Android. Ionic's Material mode capitalises every
+ * button, segment and alert button and widens the letter-spacing to match.
+ * Our labels are written in the coach's voice ("I'll try this today", "Ready
+ * to begin"), and in capitals they read as shouting. Everything else about
+ * Material (left-aligned titles, ripples, Roboto) stays, so Android still
+ * feels like Android. Outer rules beat the components' `:host` styles.
+ */
+ion-button.md,
+ion-segment-button.md,
+.alert-md .alert-button {
+  text-transform: none;
+  letter-spacing: normal;
+}

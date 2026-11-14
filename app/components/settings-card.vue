@@ -21,6 +21,14 @@
   with no items is dropped.
 
   Item shape: { id, type, label, description?, icon?, default, plan?, native?, options? }
+
+  Per-item slot: `#item-<id>` renders under that row's description, with
+  `{ item, value }` — for something a config entry can't hold, like a button
+  that lets you try the setting (love-well's "Feel Them" under haptics).
+
+    <settings-card>
+      <template #item-haptics="{ value }">…</template>
+    </settings-card>
 -->
 
 <template>
@@ -41,6 +49,7 @@
           <h3>{{ item.label }}</h3>
           <p v-if="item.description">{{ item.description }}</p>
           <ion-note v-if="isLocked(item)" color="warning">Available on a paid plan</ion-note>
+          <slot :name="`item-${item.id}`" :item="item" :value="get(item.id, item.default)" />
         </ion-label>
 
         <!-- boolean -->

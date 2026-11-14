@@ -36,7 +36,7 @@ describe('shareLinkedIn', () => {
   it('combines title and description into title param', () => {
     shareLinkedIn({ title: 'My Title', description: 'My Desc', url: '', image: '' });
     const [url] = windowOpen.mock.calls[0];
-    expect(url).toContain('title=');
-    expect(url).toContain(encodeURIComponent('My Title - My Desc'));
+    // URLSearchParams encodes spaces as '+', so compare the decoded value.
+    expect(new URL(url).searchParams.get('title')).toBe('My Title - My Desc');
   });
 });

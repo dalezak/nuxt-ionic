@@ -1,3 +1,5 @@
+import { isPlatform } from '@ionic/vue';
+
 // App-icon badge — generic primitive. The consuming app decides WHAT the number
 // counts and whether the user has opted in; this only knows how to put a number
 // on the icon safely.
@@ -68,10 +70,18 @@ export function useAppBadge({ enabled = null } = {}) {
 
   // Permission is requested lazily, on the first real set — asking on app boot
   // for a badge nobody has seen yet is a poor trade.
+  //
+  // Never on Android. There the badge's permission IS the notification
+  // permission (POST_NOTIFICATIONS, Android 13+), so the first Today load
+  // opened "Allow … to send you notifications?" with nothing on screen to
+  // explain it — and on stock launchers the count doesn't even display. The
+  // app's own notification ask, made in context, grants it; until then the
+  // badge just stays off.
   async function ensurePermission(plugin) {
     try {
       const { display } = await plugin.checkPermissions();
       if (display === 'granted') return true;
+      if (isPlatform('android')) return false;
       const res = await plugin.requestPermissions();
       return res?.display === 'granted';
     } catch {

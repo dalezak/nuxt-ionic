@@ -10,6 +10,10 @@
   deleteDescription, deleteConfirm }); each line falls back to a neutral
   default naming `appConfig.name`. An app can still shadow the whole page with
   its own `pages/tabs/your-data.vue`.
+
+  Other layers add notices to the Delete card through useYourData()'s
+  registerDeleteNotice — nuxt-plans uses it to say an active store
+  subscription keeps billing after deletion.
 -->
 <template>
   <ion-page>
@@ -53,6 +57,10 @@
           with anyone, your side is removed; their data stays intact.
         </p>
 
+        <!-- Notices other layers register (useYourData) — e.g. nuxt-plans'
+             "deleting doesn't cancel your subscription". -->
+        <component :is="notice" v-for="(notice, i) in deleteNotices" :key="i" />
+
         <p class="ion-margin-top">
           To confirm, type your account email below:
           <strong>{{ profile?.email }}</strong>
@@ -81,6 +89,7 @@ definePageMeta({ middleware: 'auth' });
 
 const appConfig = useAppConfig();
 const { loadProfile, profile } = useProfile();
+const { deleteNotices } = useYourData();
 
 // Profile is needed for both the canDelete email comparison and the
 // export-filename suffix. Populate on mount so canDelete computes

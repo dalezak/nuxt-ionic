@@ -33,7 +33,12 @@ const html = computed(() => markdownLite(props.text));
  color: var(--ion-text-color);
 }
 
-.markdown-text p {
+/* `div.` lifts this over Ionic's `.card-content-ios p` / `.card-content-md p`
+   (0.875rem, 2px margin), which tie with a plain `.markdown-text p` and win —
+   so inside any section-card the prose shrank below the card's other copy. */
+div.markdown-text p {
+ font-size: inherit;
+ line-height: inherit;
  margin: 0 0 var(--space-3);
 }
 

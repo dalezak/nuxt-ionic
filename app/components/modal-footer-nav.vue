@@ -48,12 +48,11 @@
             color="primary"
             :disabled="secondaryDisabled || secondaryLoading"
             @click="$emit('secondary')">
-            <ion-spinner v-if="secondaryLoading" name="dots" slot="start" />
             <ion-icon
-              v-else-if="secondaryIcon"
+              v-if="secondaryIcon"
               :icon="secondaryIcon"
               :slot="secondaryIconEnd ? 'end' : 'start'" />
-            {{ secondaryLabel }}
+            {{ busyLabel(secondaryLabel, secondaryLoading) }}
           </ion-button>
         </ion-col>
         <ion-col v-if="primaryLabel">
@@ -63,12 +62,11 @@
             color="primary"
             :disabled="primaryDisabled || primaryLoading"
             @click="$emit('primary')">
-            <ion-spinner v-if="primaryLoading" name="dots" slot="start" />
             <ion-icon
-              v-else-if="primaryIcon"
+              v-if="primaryIcon"
               :icon="primaryIcon"
               :slot="primaryIconEnd ? 'end' : 'start'" />
-            {{ primaryLabel }}
+            {{ busyLabel(primaryLabel, primaryLoading) }}
           </ion-button>
         </ion-col>
       </template>
@@ -109,7 +107,7 @@ defineProps({
   // Trail the icon — forward chevrons/arrows read better after the label.
   primaryIconEnd: { type: Boolean, default: false },
   primaryDisabled: { type: Boolean, default: false },
-  // Swaps the icon for a spinner and disables the button (in-flight saves).
+  // Disables the button and appends "…" to its label (in-flight saves).
   primaryLoading: { type: Boolean, default: false },
 
   // ── Secondary (outline), sits left of primary ──

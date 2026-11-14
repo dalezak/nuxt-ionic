@@ -30,8 +30,8 @@ describe('shareFacebook', () => {
   it('combines title and description into quote param', () => {
     shareFacebook({ title: 'My Title', description: 'My Desc', url: '', image: '' });
     const [url] = windowOpen.mock.calls[0];
-    expect(url).toContain('quote=');
-    expect(url).toContain(encodeURIComponent('My Title - My Desc'));
+    // URLSearchParams encodes spaces as '+', so compare the decoded value.
+    expect(new URL(url).searchParams.get('quote')).toBe('My Title - My Desc');
   });
 
   it('omits quote param when title and description are empty', () => {
