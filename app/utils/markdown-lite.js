@@ -144,3 +144,27 @@ export function stripMarkdown(text) {
     .replace(/^\s*\d+[.)]\s+/gm, '')
     .trim();
 }
+
+/**
+ * The same subset as plain text that keeps its SHAPE — for text leaving the app
+ * (a copy, a share). Unlike `stripMarkdown` (previews: one flat line), list
+ * markers, numbering and paragraph breaks stay; only the inline markers go —
+ * **strong**, __strong__, *emphasis*, _emphasis_, `code`, [links](url) and
+ * heading hashes. A marker counts only when it hugs a word on the inside and
+ * isn't glued to a word outside, so fill-in blanks (____) and snake_case survive.
+ * @param {string} text
+ * @returns {string}
+ * @example
+ * plainText("Say _I'd like_ ____ **out loud**.") // "Say I'd like ____ out loud."
+ */
+export function plainText(text) {
+  return String(text ?? '')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^\s*#{1,6}\s+/gm, '')
+    .replace(/(^|[^*\w])\*\*(?![\s*])(.+?)(?<![\s*])\*\*(?![\w*])/g, '$1$2')
+    .replace(/(^|[^_\w])__(?![\s_])(.+?)(?<![\s_])__(?![\w_])/g, '$1$2')
+    .replace(/(^|[^*\w])\*(?![\s*])(.+?)(?<![\s*])\*(?![\w*])/g, '$1$2')
+    .replace(/(^|[^_\w])_(?![\s_])(.+?)(?<![\s_])_(?![\w_])/g, '$1$2')
+    .trim();
+}
